@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>猫の手アドミン｜歯科技工ソフト（歯科技工所・歯科技工士の売上・請求アプリ）</title>
-<meta name="description" content="歯科技工所・歯科技工士のための技工ソフト。ハードルだったキーボード入力は、いつものスマホで。今さらでも、手書きを卒業。金属の計算管理、ベースアップ支援料の自動入力。医院ごとの単価、締めの請求まで。請求書は、そのままメールで送れます。">
-<meta property="og:site_name" content="猫の手アドミン">
+<script>
+// 前の住所（トップページの #料金・#はじめ方 など）は、猫の手アドミンのページへ
+(function () { var h = location.hash; if (h && h !== '#apps') location.replace('admin.html' + h); })();
+</script>
+<title>猫の手｜歯科技工士がつくった歯科のアプリ（猫の手アドミン・個人トレー設計）</title>
+<meta name="description" content="現役の歯科技工士がつくった、歯科のためのアプリ。歯科技工所の売上・請求ソフト「猫の手アドミン」と、ブラウザで無料で使える個人トレーの設計アプリ「個人トレー設計」。">
+<meta property="og:site_name" content="猫の手">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"猫の手アドミン","url":"https://tnksss306.github.io/nekonote/"}
+{"@context":"https://schema.org","@type":"WebSite","name":"猫の手","url":"https://tnksss306.github.io/nekonote/"}
 </script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="icon.png">
@@ -153,16 +157,35 @@ footer.bottom a:hover { color: var(--shu); }
   .js .reveal, .js .hero .concept strong, .js .hero .concept span, .hero h1 .ch, .hero p.lead, .hero-price, .cta, .concept strong, .concept span { opacity: 1; transform: none; filter: none; }
 }
 </style>
+<style>
+/* 入口ページ：2つのアプリに分かれる */
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 8px 0 24px; }
+.app { background: rgba(255, 253, 247, .75); border: 1px solid var(--line); border-top: 3px solid var(--sumi); padding: 28px 28px 30px; display: flex; flex-direction: column; }
+.app.tray { border-top-color: var(--shu); }
+.app .k { font-size: 12px; letter-spacing: .24em; color: var(--gold); margin: 0 0 6px; }
+.app h2 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 30px); display: flex; align-items: center; gap: 12px; }
+.app h2 img { width: 40px; height: 40px; border-radius: 8px; }
+.app .what { margin: 0 0 14px; color: var(--ink-soft); font-size: 14.5px; }
+.app .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.app .tags li { font-size: 12.5px; border: 1px solid var(--line); padding: 2px 10px; border-radius: 20px; background: var(--paper); }
+.app ul.pt { margin: 0 0 22px; padding-left: 1.2em; font-size: 15px; flex: 1; }
+.app ul.pt li { margin: 4px 0; }
+.app .cta { opacity: 1; animation: none; }
+.app .fee { margin: 0 0 18px; font-size: 15px; }
+.app .fee strong { font-size: 22px; font-family: var(--display); }
+.app h2::before { display: none; }
+#hero { padding-bottom: 8px; }
+@media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <header class="top">
   <div class="inner">
     <nav>
-      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">猫の手アドミン</a>
-      <a href="#price">料金</a>
-      <a href="#start">はじめ方</a>
-      <a href="#tray">トレー設計（無料）</a>
-      <a href="#contact">お問い合わせ</a>
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">猫の手</a>
+      <a href="admin.html">猫の手アドミン</a>
+      <a href="tray/">個人トレー設計</a>
+      <a href="admin.html#contact">お問い合わせ</a>
     </nav>
   </div>
 </header>
@@ -170,108 +193,43 @@ footer.bottom a:hover { color: var(--shu); }
 <div class="inner">
     <div class="hero" id="hero">
       <div class="hero-main">
-        <p class="eyebrow"><span class="hanko" aria-hidden="true">猫</span>歯科技工所のための 技工ソフト（売上・請求）</p>
-        <h1 data-split>打つのは<em>患者名とグラム</em>だけ。<br>納品書も請求書も、あとは自動。</h1>
-        <p class="lead">医院ごとの単価、金属の合計、ベースアップ、締めの請求まで。現役の歯科技工士が、技工所の毎日の事務のために作りました。キーボードだけで、速く終わります。</p>
-        <p class="hero-price">月額 <strong>2,970円</strong>（税込）だけ。<span>オプション料金はありません。</span></p>
-        <div class="cta">
-          <a class="btn main" href="#price">料金を見る</a>
-          <a class="btn sub" href="#start">はじめ方</a>
-        </div>
+        <p class="eyebrow"><span class="hanko" aria-hidden="true">猫</span>現役の歯科技工士がつくった、歯科のためのアプリ</p>
+        <h1 data-split>毎日の手間に、<em>猫の手</em>を。</h1>
+        <p class="lead">技工所の事務と、個人トレーの設計。現場で「ここが面倒」と感じたところを、自分で使いながら作りました。</p>
       </div>
-      <p class="concept"><strong>今だからできる「今さら」を、やってみる。</strong><span>ハードルだったキーボード入力は、いつものスマホで。今さらでも、手書きを卒業。</span></p>
     </div>
 </div>
 
 <main class="inner">
-  <section>
-    <h2 class="reveal">9つの強み <small>どれも、技工所の実際の仕事に合わせました</small></h2>
-    <div class="grid">
-      <div class="card reveal" style="--d:.0s"><span class="k">スマホ</span><h3>スマホで、パソコンに入力できる</h3><p>患者名などは、スマホのフリック入力で打てます。iPhone でも Android でも。つなぐのはパソコンの画面の QR コードを読むだけで、ほかのアプリは要りません。</p></div>
-      <div class="card reveal" style="--d:.07s"><span class="k">入力</span><h3>マウスへの持ちかえを、とことん減らす</h3><p>秒単位の時間もコストです。Enter で次の欄、F2 で行を増やす、F8 で次の人。印刷も F4 のキー1つで、マウスは要りません。日付は 26/11/1 と打つだけ。</p></div>
-      <div class="card reveal" style="--d:.14s"><span class="k">印刷</span><h3>印刷もコストカット</h3><p>普通のコピー用紙の A4・A5 だけで、専用の用紙は要りません。内蔵の患者カードを使えば、技工物に添える患者表も印刷して貼れます。指示書の印刷は2枚綴りで足ります。</p></div>
-      <div class="card reveal" style="--d:.0s"><span class="k">歯式</span><h3>歯式を書くかは、選べる</h3><p>納品書に歯式が必要なら入れられます。省けば、そのぶん時間を減らせます。打ち方（1人ずつ・医院ごとにまとめて・模型が届いたときから）も、質問に答えて選べます。</p></div>
-      <div class="card reveal" style="--d:.07s"><span class="k">単価</span><h3>コードを打つだけで、医院ごとの単価</h3><p>医院ごとの商品表から、製作物と単価が入ります。あとは患者名とグラムを打つだけ。</p></div>
-      <div class="card reveal" style="--d:.14s"><span class="k">金属</span><h3>金属の請求・在庫・月末報告までひとつで</h3><p>預かりの金属も、自社の金属も、使用量を入れるだけで在庫から請求までまとめて管理します。1つの医院で「Pd は預かり、銀は請求」のように細かく決められます。月末のメタル報告は Excel で出せます。</p></div>
-      <div class="card reveal" style="--d:.0s"><span class="k">ベースアップ・Br</span><h3>ベースアップ支援料も Br も自動で計算</h3><p>ベースアップ支援料は、対象の技工物の数を納品書で自動で数えます。Br は何を何本か選ぶだけで、合計の金額と構成の技工物を備考に書きます。</p></div>
-      <div class="card reveal" style="--d:.07s"><span class="k">入荷</span><h3>入荷の管理で、その日の分が一覧に</h3><p>模型を預かったときに患者カードに入れておくと、納品日が自動で決まり、当日はその日の分が一覧に並びます。金属の量を打つだけで、医院ごとの納品書と患者表が出ます。</p></div>
-      <div class="card reveal" style="--d:.14s"><span class="k">請求</span><h3>請求書は、印刷も保存もメールも</h3><p>締日ごとの明細請求書を、前回請求・入金・繰越・消費税まで計算。インボイスの登録番号つき。印刷も、PDF での保存も、そのまま医院へのメール送信もできます。</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="reveal">安心して使えるように</h2>
-    <ul class="check reveal">
-      <li><strong>データは技工所のパソコンの中だけ。</strong>医院や患者さんのデータを、インターネットに上げることはありません。請求書のメールも、技工所のメールから医院へ直接送ります。</li>
-      <li>毎日、自動でバックアップ。間違えても、前の状態に戻せます。USB メモリなどにも写せます。</li>
-      <li>新しいバージョンは、画面のボタン1つで入れられます。データは消えません。</li>
-      <li><strong>キーボードが苦手でも大丈夫。</strong>スマホで打った文字を、パソコンの画面に飛ばせます（画面の QR コードを読むだけ。スマホのアプリも、Wi-Fi の設定も要りません。打った文字は暗号にして届けるので、途中では読めません。インターネットがないときは、同じ Wi-Fi の中だけでもつなげます）。</li>
-      <li>動作環境：Windows 11（64ビット）。画面は Microsoft Edge か Google Chrome で使います。<br><small>Windows 10 でも動きますが、マイクロソフトのサポートが終わっているため、正式な対応外です。Mac・タブレットでは使えません。</small></li>
-    </ul>
-  </section>
-
-  <section id="price">
-    <h2 class="reveal">料金 <small>表示はすべて税込みです</small></h2>
-    <div class="price one">
-      <div class="plan best reveal">
-        <h3>月額（クレジットカード）</h3>
-        <p class="yen">2,970円<small> / 月</small></p>
-        <p class="all-in">これが全部入って、2,970円。<strong>オプション料金はありません。</strong></p>
-        <ul class="all-list">
-          <li>スマホ連携（スマホで入力）</li>
-          <li>メタル管理（請求・在庫・月末報告）</li>
-          <li>入荷・在庫の管理（患者カード・患者表）</li>
-          <li>納品書から請求書の発行まで（PDF・メール送信も）</li>
+  <section id="apps">
+    <div class="apps">
+      <div class="app reveal" style="--d:.0s">
+        <p class="k">歯科技工所の事務</p>
+        <h2><img src="icon.png" alt="" width="40" height="40">猫の手アドミン</h2>
+        <p class="what">歯科技工ソフト（売上・請求アプリ）</p>
+        <ul class="tags"><li>Windows のアプリ</li><li>月額制</li></ul>
+        <ul class="pt">
+          <li>入力は、いつものスマホからでも</li>
+          <li>医院ごとの単価・金属の管理・ベースアップ支援料の自動入力</li>
+          <li>納品書から締めの請求書まで。PDF・メール送信も</li>
         </ul>
-        <ul>
-          <li>毎月、自動でお支払い</li>
-          <li>いつでも解約できます（お支払い済みの月の末まで使えます）</li>
-          <li>新しいバージョンは無料</li>
-          <li>お支払いはクレジットカードだけです</li>
+        <p class="fee">月額 <strong>2,970円</strong>（税込）</p>
+        <div class="cta"><a class="btn main" href="admin.html">猫の手アドミンを見る</a></div>
+      </div>
+      <div class="app tray reveal" style="--d:.1s">
+        <p class="k">歯科技工・歯科医院の設計</p>
+        <h2>個人トレー設計</h2>
+        <p class="what">3Dプリンター用の個人トレーを設計するアプリ</p>
+        <ul class="tags"><li>パソコンのブラウザで</li><li>インストール不要</li></ul>
+        <ul class="pt">
+          <li>口腔内スキャンの模型（STL）を読み込んで、画面の案内に沿って進めるだけ</li>
+          <li>外形線・歯の確認・ハンドル・穴あけまで</li>
+          <li>模型のデータは、パソコンの外に出ません</li>
         </ul>
+        <p class="fee"><strong>無料</strong>（広告あり）</p>
+        <div class="cta"><a class="btn main" href="tray/">個人トレー設計を開く</a></div>
       </div>
     </div>
-    <p class="note reveal">パソコン1台ごとの契約です。お支払いが止まった場合は、7日のあとで「見るだけモード」になります（今までの伝票・請求書を見る・印刷する・PDF を作ることはできます。入力はできません）。お支払いを再開すると、すぐ元に戻ります。</p>
-    <div class="cta reveal"><a class="btn main off" aria-disabled="true">お申し込み（準備中）</a></div>
-  </section>
-
-  <section id="start">
-    <h2 class="reveal">はじめ方</h2>
-    <ol class="steps">
-      <li class="reveal"><strong>アプリを入れる</strong>　<a href="https://github.com/tnksss306/nekonote-releases/releases/latest/download/NekonoteAdmin_Setup.exe">インストール用のファイル</a>をダウンロードして、「次へ → インストール → 完了」。管理者のパスワードは要りません。
-        <details class="howto">
-          <summary>「一般的にダウンロードされていません」と出たとき（写真つき）</summary>
-          <p>使う人がまだ少ないアプリなので、Edge が念のため出しています。こわれたファイルやウイルスではありません。</p>
-          <ol>
-            <li><b>①</b> Edge の右上のダウンロードのマーク（↓）を押すと、警告の窓が出ます。<b>②</b>「ダウンロード」の右の <b>…</b>（その他のオプション）を押します。<br><img src="img/dl1.png" alt="①右上のダウンロードのマーク、②ダウンロードの窓の「…」のボタンに赤い丸" width="740" height="258"></li>
-            <li><b>③</b> <b>[ダウンロード] ページを開く</b> を押します。<br><img src="img/dl2.png" alt="③「…」のメニューのいちばん上の「[ダウンロード] ページを開く」に赤い枠" width="740" height="258"></li>
-            <li><b>④</b> 開いたページの「すべてのファイル」に出ている項目の <b>保存</b> を押します。保存できたら「ファイルを開く」を押します。<br><img src="img/dl3.png" alt="④ダウンロード ページの警告の項目の「保存」のボタンに赤い丸" width="885" height="235"></li>
-            <li>青い画面で「Windows によって PC が保護されました」と出たら、<b>詳細情報</b> を押してから <b>実行</b> を押します。インストールの画面が出たら「次へ → インストール → 完了」です。</li>
-          </ol>
-          <p class="note">警告の窓の「詳細情報」や「このファイルは安全であることを報告する」を押しても、ダウンロードはできません。</p>
-        </details></li>
-      <li class="reveal"><strong>アプリで申し込む</strong>　アプリを開くと「ライセンスキーとバージョン」の画面が出ます。<strong>会社名</strong>と<strong>メールアドレス</strong>を入れて［申し込む］を押すと、キーが自動で入り、メインメニューが出ます。これで使えます。<br><small>うまくいかないときは、同じ画面の「メールで申し込む」を押してください。宛先と申込コード（NK- で始まる、パソコンごとの番号）が入ったメールが開くので、そのまま送信します。メールが開かないときは、スマホなどから <a href="mailto:cathandlabo@gmail.com">cathandlabo@gmail.com</a> へ、画面の申込コードと会社名を書いて送ってください。キーのファイルをメールでお送りします。</small></li>
-      <li class="reveal"><strong>初期設定をする</strong>　<a href="guide.html">初期設定説明書（写真つき）</a>のとおりに、会社の情報・取引先・商品を入れます。商品と単価を書き出しておく紙（<a href="pricesheet.html">手書きの料金表・印刷用</a>）もあります。今のアプリ（Access）の商品・単価・医院・繰越残高や、Excel・CSV の表からも取り込めます（元のファイルは書き換えません）。はじめて開いたときに出る「はじめに」の画面の QR コードから、スマホでも見られます。<br><small>設定が終わったら、毎日の使い方は <a href="manual.html">使い方説明書（写真つき）</a> へ。アプリのメインメニューの「使い方説明書」からも開けます。</small></li>
-      <li class="reveal"><strong>お支払い</strong>　クレジットカードでお支払いいただくと、キーは自動で届きます（すぐ使いたいときは、アプリの「今すぐライセンスキーを受け取る」を押します）。その後の更新も自動です。</li>
-    </ol>
-  </section>
-
-  <section id="tray">
-    <h2 class="reveal">姉妹アプリ：個人トレー設計 <small>無料・ブラウザで使えます</small></h2>
-    <p class="reveal">口腔内スキャンの模型（STL）を読み込むと、3Dプリンターで作る個人トレーを設計できます。外形線を引いて、歯を確かめて、ハンドルと穴を付けて、STLで保存するまで、画面の案内に沿って進めます。</p>
-    <ul class="check reveal">
-      <li><strong>インストールは要りません。</strong>パソコンの Microsoft Edge か Google Chrome で開くだけです。</li>
-      <li><strong>模型のデータは、パソコンの外に出ません。</strong>計算はすべてブラウザの中で行います。</li>
-      <li>無料版は広告で運営しています（計算の待ち時間などに広告が出ます）。ハンドルは2種類から選べます。</li>
-    </ul>
-    <div class="cta reveal"><a class="btn main" href="tray/">個人トレー設計を開く（無料）</a></div>
-  </section>
-
-  <section id="contact">
-    <h2 class="reveal">お問い合わせ</h2>
-    <p>使い方は、<a href="manual.html">使い方説明書</a>・<a href="guide.html">初期設定説明書</a>をご覧ください。</p>
-    <p>メールでお受けするのは、<strong>キー・お支払い・アプリの不具合</strong>についてだけです。パソコン・プリンター・インターネットなど、アプリ以外のことにはお答えできません。お返事には数日かかることがあります。電話は受け付けていません。</p>
-    <p class="note">メール：<a href="mailto:cathandlabo@gmail.com">cathandlabo@gmail.com</a></p>
   </section>
 </main>
 
@@ -282,7 +240,7 @@ footer.bottom a:hover { color: var(--shu); }
       <a href="privacy.html">プライバシーポリシー</a>
       <a href="tokushoho.html">特定商取引法に基づく表示</a>
     </nav>
-    <p>猫の手アドミン　歯科技工ソフト（歯科技工所・歯科技工士のための売上・請求アプリ）</p>
+    <p>猫の手　現役の歯科技工士がつくった、歯科のためのアプリ（猫の手アドミン・個人トレー設計）</p>
   </div>
 </footer>
 <script>
