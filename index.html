@@ -174,6 +174,12 @@ footer.bottom a:hover { color: var(--shu); }
 .app .fee { margin: 0 0 18px; font-size: 15px; }
 .app .fee strong { font-size: 22px; font-family: var(--display); }
 .app h2::before { display: none; }
+.plans { display: grid; gap: 10px; margin: 0 0 20px; }
+.plans > div { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+.plans > div + div { border-left-color: var(--shu); }
+.plans .pn { margin: 0; font-weight: 700; font-family: var(--display); font-size: 17px; }
+.plans .pn small { font-family: var(--body); font-weight: 400; font-size: 12.5px; color: var(--ink-soft); margin-left: 6px; }
+.plans .pd { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
 #hero { padding-bottom: 8px; }
 @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
 </style>
@@ -220,14 +226,17 @@ footer.bottom a:hover { color: var(--shu); }
         <p class="k">歯科技工・歯科医院の設計</p>
         <h2>個人トレー設計</h2>
         <p class="what">3Dプリンター用の個人トレーを設計するアプリ</p>
-        <ul class="tags"><li>パソコンのブラウザで</li><li>インストール不要</li></ul>
+        <ul class="tags"><li>パソコンのブラウザで</li><li>インストール不要</li><li>無料版・有料版</li></ul>
         <ul class="pt">
           <li>口腔内スキャンの模型（STL）を読み込んで、画面の案内に沿って進めるだけ</li>
           <li>外形線・歯の確認・ハンドル・穴あけまで</li>
           <li>模型のデータは、パソコンの外に出ません</li>
         </ul>
-        <p class="fee"><strong>無料</strong>（広告あり）</p>
-        <div class="cta"><a class="btn main" href="tray/">個人トレー設計を開く</a></div>
+        <div class="plans">
+          <div><p class="pn">無料版</p><p class="pd">広告が出ます。ハンドルは2種類。</p></div>
+          <div><p class="pn">有料版 <small>月額・準備中</small></p><p class="pd">広告なし。ハンドルの形をすべて選べて、形と寸法も調整・保存できます。名前の刻印、くわしい設定の画面つき。</p></div>
+        </div>
+        <div class="cta"><a class="btn main" href="tray/">無料版を開く</a><a class="btn sub off" aria-disabled="true">有料版（準備中）</a></div>
       </div>
     </div>
   </section>
